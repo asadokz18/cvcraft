@@ -1,0 +1,62 @@
+/**
+ * The 20 built-in CV templates. `layout` selects the renderer in frontend/src/templates;
+ * `defaults` are the starting design values the user can customise in the editor.
+ */
+const t = (name, slug, layout, style, description, defaults, extra = {}) => ({
+  name, slug, layout, style, description, defaults, columns: 1, categories: [], tags: [],
+  isPremium: false, isAtsFriendly: false, isFeatured: false, ...extra,
+});
+
+const templates = [
+  t('Modern Professional', 'modern-professional', 'modern', 'Modern', 'Clean header band with accent colour and clear section hierarchy. A safe, stylish choice for any role.',
+    { primaryColor: '#2563eb', headingColor: '#0f172a', textColor: '#334155', fontFamily: 'Inter', fontSize: 10 }, { isFeatured: true, tags: ['popular'] }),
+  t('Classic Professional', 'classic-professional', 'classic', 'Classic', 'Timeless serif layout with ruled section headings, trusted by recruiters in traditional industries.',
+    { primaryColor: '#1e3a8a', headingColor: '#1e293b', textColor: '#1f2937', fontFamily: 'Merriweather', fontSize: 10 }, { isAtsFriendly: true }),
+  t('Minimalist', 'minimalist', 'minimal', 'Minimal', 'Generous white space, quiet typography and a date column. Lets your content speak.',
+    { primaryColor: '#111827', headingColor: '#111827', textColor: '#374151', fontFamily: 'Poppins', fontSize: 9.5 }, { isFeatured: true, isAtsFriendly: true }),
+  t('Creative', 'creative', 'creative', 'Creative', 'Bold coloured header with a timeline-style experience section for creative professionals.',
+    { primaryColor: '#7c3aed', headingColor: '#1e1b4b', textColor: '#334155', fontFamily: 'Poppins', fontSize: 10 },
+    { categories: ['graphic-designer', 'ui-ux-designer', 'video-editor', 'photographer', 'social-media-manager', 'content-writer'], isFeatured: true }),
+  t('Executive', 'executive', 'executive', 'Executive', 'Dark, confident header with refined gold accents for senior and leadership profiles.',
+    { primaryColor: '#b45309', headingColor: '#111827', textColor: '#1f2937', sidebarColor: '#111827', fontFamily: 'Playfair Display', fontSize: 10 }, { isPremium: true }),
+  t('Corporate', 'corporate', 'twocolumn', 'Corporate', 'Structured two-column layout with a slate palette, ideal for business and corporate roles.',
+    { primaryColor: '#334155', headingColor: '#0f172a', textColor: '#334155', fontFamily: 'Roboto', fontSize: 10 }, { columns: 2 }),
+  t('Elegant', 'elegant', 'elegant', 'Elegant', 'Centred, refined typography with delicate dividers. Sophisticated without being decorative.',
+    { primaryColor: '#9f1239', headingColor: '#1f2937', textColor: '#374151', fontFamily: 'Lora', fontSize: 10 }, { isFeatured: true }),
+  t('Modern Sidebar', 'modern-sidebar', 'sidebar', 'Modern', 'Coloured sidebar for contact, skills and languages, with plenty of room for experience.',
+    { primaryColor: '#0d9488', headingColor: '#0f172a', textColor: '#334155', sidebarColor: '#0f766e', fontFamily: 'Inter', fontSize: 10 }, { columns: 2, isFeatured: true, tags: ['popular'] }),
+  t('ATS-Friendly', 'ats-friendly', 'ats', 'ATS', 'Single-column, standard headings and no graphics. Parses perfectly in applicant tracking systems.',
+    { primaryColor: '#000000', headingColor: '#000000', textColor: '#111111', fontFamily: 'Arial', fontSize: 10.5 }, { isAtsFriendly: true, isFeatured: true, tags: ['recommended'] }),
+  t('Professional Two-Column', 'professional-two-column', 'twocolumn', 'Modern', 'Balanced two-column layout with indigo accents that fits a lot of information on one page.',
+    { primaryColor: '#4f46e5', headingColor: '#1e1b4b', textColor: '#334155', fontFamily: 'Inter', fontSize: 9.5 }, { columns: 2 }),
+  t('Simple Black & White', 'simple-black-white', 'classic', 'Minimal', 'Pure monochrome, crisp sans-serif type and clean rules. Prints perfectly anywhere.',
+    { primaryColor: '#000000', headingColor: '#000000', textColor: '#1a1a1a', fontFamily: 'Roboto', fontSize: 10 }, { isAtsFriendly: true }),
+  t('Colorful Creative', 'colorful-creative', 'creative', 'Creative', 'Vibrant coral palette and playful structure for marketing and social media creatives.',
+    { primaryColor: '#f43f5e', headingColor: '#1f2937', textColor: '#374151', fontFamily: 'Montserrat', fontSize: 9.5 },
+    { categories: ['social-media-manager', 'digital-marketer', 'graphic-designer', 'copywriter', 'video-editor'], isPremium: true }),
+  t('Tech Professional', 'tech-professional', 'sidebar', 'Tech', 'Dark slate sidebar with tech-focused skill tags. Built for engineers and developers.',
+    { primaryColor: '#38bdf8', headingColor: '#0f172a', textColor: '#334155', sidebarColor: '#0f172a', fontFamily: 'Inter', fontSize: 9.5 },
+    { columns: 2, categories: ['web-developer', 'full-stack-developer', 'frontend-developer', 'backend-developer', 'mobile-app-developer', 'software-engineer', 'data-analyst'], isFeatured: true }),
+  t('Developer Portfolio', 'developer-portfolio', 'developer', 'Tech', 'Monospace accents, project-first layout and tech-stack tags to showcase your code.',
+    { primaryColor: '#10b981', headingColor: '#0f172a', textColor: '#334155', fontFamily: 'Inter', fontSize: 9.5,
+      sectionOrder: ['summary', 'skills', 'projects', 'experience', 'education', 'certifications', 'languages'] },
+    { categories: ['web-developer', 'full-stack-developer', 'frontend-developer', 'backend-developer', 'mobile-app-developer', 'software-engineer'] }),
+  t('Marketing Professional', 'marketing-professional', 'timeline', 'Modern', 'Orange accents and a career timeline that highlights campaigns and results.',
+    { primaryColor: '#ea580c', headingColor: '#1c1917', textColor: '#44403c', fontFamily: 'Montserrat', fontSize: 9.5 },
+    { categories: ['digital-marketer', 'seo-specialist', 'social-media-manager', 'copywriter', 'content-writer', 'freelancer'] }),
+  t('Designer Creative', 'designer-creative', 'sidebar', 'Creative', 'Right-hand sidebar, large photo and soft pink tones to frame a designer\'s portfolio.',
+    { primaryColor: '#db2777', headingColor: '#1f2937', textColor: '#374151', sidebarColor: '#fdf2f8', fontFamily: 'Poppins', fontSize: 9.5, sidebarPosition: 'right' },
+    { columns: 2, categories: ['graphic-designer', 'ui-ux-designer', 'photographer', 'video-editor'], isPremium: true }),
+  t('Compact Resume', 'compact-resume', 'compact', 'Minimal', 'Dense, efficient layout that fits extensive experience onto a single page.',
+    { primaryColor: '#0369a1', headingColor: '#0c4a6e', textColor: '#1f2937', fontFamily: 'Roboto', fontSize: 9 }, { isAtsFriendly: true }),
+  t('Academic', 'academic', 'academic', 'Classic', 'Education-first serif layout with room for publications, research and memberships.',
+    { primaryColor: '#7f1d1d', headingColor: '#1f2937', textColor: '#1f2937', fontFamily: 'EB Garamond', fontSize: 11,
+      sectionOrder: ['summary', 'education', 'publications', 'experience', 'projects', 'certifications', 'awards', 'skills', 'languages', 'memberships', 'references'] }, { isAtsFriendly: true }),
+  t('Fresh Graduate', 'fresh-graduate', 'timeline', 'Modern', 'Puts education, internships and projects first — perfect for students and entry-level roles.',
+    { primaryColor: '#16a34a', headingColor: '#14532d', textColor: '#374151', fontFamily: 'Poppins', fontSize: 10,
+      sectionOrder: ['summary', 'education', 'internships', 'projects', 'skills', 'experience', 'certifications', 'languages', 'volunteer', 'hobbies'] }),
+  t('Experienced Professional', 'experienced-professional', 'executive', 'Executive', 'Navy executive header with an experience-led structure for seasoned professionals.',
+    { primaryColor: '#1d4ed8', headingColor: '#0f172a', textColor: '#1f2937', sidebarColor: '#172554', fontFamily: 'Source Sans 3', fontSize: 10 }, { isPremium: true }),
+];
+
+export default templates.map((tpl, i) => ({ ...tpl, order: i + 1 }));
