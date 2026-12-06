@@ -5,8 +5,8 @@
  * set `verified: true` on each one – only verified testimonials are shown in production.
  */
 export const HOW_IT_WORKS = [
-  { title: 'Choose your profession', text: 'Pick from 17 professions. The builder adapts its sections, skills and tips to your field.' },
-  { title: 'Pick a template', text: 'Browse 20 recruiter-ready designs — modern, classic, creative or ATS-optimised.' },
+  { title: 'Choose your profession', text: 'Pick from 24 professions. The builder adapts its sections, skills and tips to your field.' },
+  { title: 'Pick a template', text: 'Browse 25 recruiter-ready designs — modern, classic, creative or ATS-optimised.' },
   { title: 'Fill in your details', text: 'A guided step-by-step form with smart suggestions, writing tips and a live preview.' },
   { title: 'Download & apply', text: 'Export a pixel-perfect A4 PDF or an ATS-friendly text PDF, then start applying.' },
 ];

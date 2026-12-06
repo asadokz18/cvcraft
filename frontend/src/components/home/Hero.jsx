@@ -5,8 +5,8 @@ import { useCatalog } from '../../context/CatalogContext';
 import { buildSampleCV } from '../../utils/sampleCV';
 import { Skeleton } from '../common/Feedback';
 
-export default function Hero({ stats }) {
-  const { templates } = useCatalog();
+export default function Hero() {
+  const { templates, categories } = useCatalog();
   const sample = buildSampleCV();
   const tpl = templates.find((t) => t.slug === 'tech-professional') || templates[0];
   const tpl2 = templates.find((t) => t.slug === 'executive') || templates[1];
@@ -16,7 +16,7 @@ export default function Hero({ stats }) {
       <div className="container-page relative grid grid-cols-1 items-center gap-14 pb-20 pt-10 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-16">
         <div className="min-w-0 animate-rise">
           <p className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-bold text-ink-600 shadow-card dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200">
-            <span className="h-2 w-2 rounded-full bg-mint" />17 professions · 20 templates · free PDF export
+            <span className="h-2 w-2 rounded-full bg-mint" />{categories.length || 24} professions · {templates.length || 25} templates · free PDF export
           </p>
           <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.1rem]">
             Build Your <span className="highlight">Professional CV.</span><br />Create Your Future.
@@ -31,13 +31,6 @@ export default function Hero({ stats }) {
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink-500 dark:text-ink-300">
             {['No sign-up needed to start', 'ATS-friendly export', 'Pixel-perfect A4 PDF'].map((t) => <li key={t} className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-mint" />{t}</li>)}
           </ul>
-          {stats && (
-            <dl className="mt-10 flex gap-8 border-t border-ink-100 pt-6 dark:border-ink-800">
-              {[[stats.cvs, 'CVs created'], [stats.downloads, 'PDF downloads'], [stats.templates, 'Templates']].map(([n, l]) => (
-                <div key={l}><dt className="sr-only">{l}</dt><dd className="font-display text-3xl font-extrabold">{Number(n || 0).toLocaleString()}</dd><p className="text-xs font-semibold text-ink-400">{l}</p></div>
-              ))}
-            </dl>
-          )}
         </div>
 
         <div className="relative mx-auto w-full max-w-[520px] animate-rise [animation-delay:.15s]">
