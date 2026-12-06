@@ -15,10 +15,19 @@ const urlRule = { validate: (v) => !v || URL_RX.test(v.trim()) || 'Enter a valid
 /** Personal information – managed with React Hook Form and synced live into the CV. */
 export default function PersonalStep() {
   const { cv, update, category, template } = useBuilder();
-  const { register, watch, formState: { errors } } = useForm({ defaultValues: cv.personal, mode: 'onChange' });
+  const { photo: _initialPhoto, ...defaultValues } = cv.personal;
+  const { register, watch, formState: { errors } } = useForm({ defaultValues, mode: 'onChange' });
 
   useEffect(() => {
-    const sub = watch((values) => update('personal', (prev) => ({ ...prev, ...values })));
+    // Photo is managed by ImagePicker outside React Hook Form, so avoid overwriting it with stale defaultValues.
+    const sub = watch((values, info) => {
+      if (info?.name) {
+        update(`personal.${info.name}`, values[info.name]);
+        return;
+      }
+      const { photo: _photo, ...fields } = values;
+      update('personal', (prev) => ({ ...prev, ...fields }));
+    });
     return () => sub.unsubscribe();
   }, [watch, update]);
 
