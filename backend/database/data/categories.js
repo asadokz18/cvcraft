@@ -1,5 +1,5 @@
 /**
- * Seed data for the 17 professional categories.
+ * Seed data for the built-in professional categories.
  * Bracketed text such as [X] or [Company] is intentional: suggestions are starting points
  * that the user must complete with their own real information — nothing is invented for them.
  */
@@ -408,6 +408,167 @@ const categories = [
     recommendedTemplates: ['ats-friendly', 'tech-professional', 'classic-professional', 'experienced-professional'],
     highlightFields: ['github', 'linkedin'],
     tips: ['Lead with impact and the scale of the systems you built.', 'Keep layout ATS-friendly for large companies.', 'Mention languages and system design experience.'],
+  },
+  {
+    name: 'Teacher / Educator', slug: 'teacher-educator', icon: 'GraduationCap', color: '#0f766e', group: 'Non-Technical',
+    description: 'Teach students, design lesson plans and foster a supportive, engaging learning environment.',
+    skills: {
+      technical: ['Lesson Planning', 'Curriculum Development', 'MS Word', 'PowerPoint', 'Google Classroom', 'Student Assessment', 'Exam Preparation', 'Classroom Management'],
+      professional: ['Parent-Teacher Communication', 'Academic Mentoring', 'Differentiated Instruction', 'Progress Reporting', 'Activity Coordination'],
+      soft: ['Communication', 'Patience', 'Empathy', 'Leadership', 'Problem Solving'],
+    },
+    summaries: [
+      'Dedicated Teacher with [X] years of experience creating engaging lesson plans, supporting student growth and maintaining strong parent-teacher communication.',
+      'Passionate educator skilled in classroom management, student assessment and mentoring learners to build confidence and critical-thinking skills.',
+      'Motivated Educator committed to fostering an inclusive, structured and encouraging classroom environment.',
+    ],
+    objectives: ['Seeking a teaching role where I can apply my classroom management and lesson-planning skills to support student learning and academic growth.'],
+    experienceExamples: [
+      { title: 'Subject Teacher', bullets: ['Taught [subject] to classes of [X] students and prepared structured lesson plans.', 'Assessed student assignments and exams, providing constructive feedback.', 'Communicated regularly with parents to support student progress.', 'Organised classroom activities to encourage participation and critical thinking.'] },
+    ],
+    projectConfig: { title: 'Academic Initiatives', singular: 'Initiative', nameLabel: 'Program / Activity', techLabel: 'Subject / Grade', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Outcome', descriptionPlaceholder: 'What you organised, students involved and the result.' },
+    recommendedSections: ['certifications', 'references', 'volunteer'],
+    recommendedTemplates: ['non-technical-professional', 'classic-professional', 'academic', 'sage-organic'],
+    highlightFields: ['linkedin'],
+    tips: ['Mention the subjects and grade levels you have taught.', 'Include teaching diplomas or certifications.', 'Add academic references where appropriate.'],
+  },
+  {
+    name: 'Office Administrator', slug: 'office-administrator', icon: 'ClipboardList', color: '#2563eb', group: 'Non-Technical',
+    description: 'Keep daily office operations running smoothly through scheduling, documentation, coordination and support.',
+    skills: {
+      technical: ['Microsoft Word', 'Microsoft Excel', 'PowerPoint', 'Google Workspace', 'Data Entry', 'Record Keeping', 'Email & Calendar Management', 'Document Filing', 'English Typing'],
+      professional: ['Office Coordination', 'Scheduling & Appointments', 'Inventory Management', 'Vendor Coordination', 'Report Preparation'],
+      soft: ['Organisation', 'Time Management', 'Attention to Detail', 'Communication', 'Multitasking'],
+    },
+    summaries: [
+      'Organised Office Administrator with [X] years of experience managing schedules, records, correspondence and day-to-day office operations.',
+      'Detail-oriented administrative professional skilled in Microsoft Office, documentation and cross-team coordination.',
+      'Reliable Office Administrator focused on keeping workflows organised, accurate and on schedule.',
+    ],
+    objectives: ['Seeking an Office Administrator role where I can use my organisational, documentation and MS Office skills to support smooth daily operations.'],
+    experienceExamples: [
+      { title: 'Office Administrator', bullets: ['Managed front-desk enquiries, phone calls, emails and appointment schedules.', 'Maintained digital and physical records, invoices and attendance logs.', 'Prepared weekly reports and presentations using MS Word, Excel and PowerPoint.', 'Coordinated office supplies and vendor deliveries within budget.'] },
+    ],
+    projectConfig: { title: 'Key Responsibilities & Initiatives', singular: 'Initiative', nameLabel: 'Initiative / Process', techLabel: 'Tools Used', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Result', descriptionPlaceholder: 'What process you improved or coordinated and the outcome.' },
+    recommendedSections: ['references', 'certifications'],
+    recommendedTemplates: ['non-technical-professional', 'ats-friendly', 'charcoal-curve', 'classic-professional'],
+    highlightFields: ['linkedin'],
+    tips: ['List office software and typing speed if relevant.', 'Highlight reliability, accuracy and coordination.', 'Include verifiable references from previous supervisors.'],
+  },
+  {
+    name: 'Customer Support Representative', slug: 'customer-support', icon: 'HeartHandshake', color: '#0891b2', group: 'Non-Technical',
+    description: 'Help customers resolve issues clearly and politely across phone, email, chat or in person.',
+    skills: {
+      technical: ['CRM Software', 'Ticketing Systems', 'Live Chat Support', 'Email Support', 'Phone Etiquette', 'MS Excel', 'Data Entry', 'Order Tracking'],
+      professional: ['Issue Resolution', 'Complaint Handling', 'Customer Retention', 'Escalation Management', 'Service Quality'],
+      soft: ['Active Listening', 'Empathy', 'Patience', 'Clear Communication', 'Problem Solving'],
+    },
+    summaries: [
+      'Customer-focused Support Representative with [X] years of experience resolving enquiries via phone, email and live chat while maintaining high service standards.',
+      'Empathetic communicator skilled in handling complaints calmly, documenting tickets accurately and turning difficult situations into positive experiences.',
+      'Reliable Customer Support professional experienced in CRM tools, order tracking and cross-team follow-up.',
+    ],
+    objectives: ['Seeking a Customer Support role where I can deliver friendly, accurate assistance and help customers solve problems quickly.'],
+    experienceExamples: [
+      { title: 'Customer Support Representative', bullets: ['Handled daily customer enquiries via phone, email and chat promptly and professionally.', 'Logged issues in the CRM system and followed up until resolved.', 'Collaborated with operations and billing teams to resolve complex requests.', 'Maintained clear FAQ notes to help customers and teammates.'] },
+    ],
+    projectConfig: { title: 'Service Highlights', singular: 'Highlight', nameLabel: 'Initiative / Focus Area', techLabel: 'Channels / Tools', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Outcome', descriptionPlaceholder: 'How you improved customer experience or team workflow.' },
+    recommendedSections: ['references', 'languages'],
+    recommendedTemplates: ['non-technical-professional', 'navy-amber-pill', 'modern-professional', 'ats-friendly'],
+    highlightFields: ['linkedin'],
+    tips: ['Mention the support channels you handled (phone, email, chat, in-person).', 'Highlight languages you speak fluently.', 'Focus on communication, patience and accuracy.'],
+  },
+  {
+    name: 'Sales Executive', slug: 'sales-executive', icon: 'Target', color: '#ea580c', group: 'Non-Technical',
+    description: 'Build client relationships, present products or services clearly and achieve sales goals.',
+    skills: {
+      technical: ['CRM Management', 'Lead Tracking', 'MS Excel', 'PowerPoint Presentations', 'Quotation & Invoicing', 'POS Systems', 'Market Research'],
+      professional: ['Client Acquisition', 'Negotiation', 'Account Management', 'Product Demonstrations', 'After-Sales Follow-Up'],
+      soft: ['Persuasion', 'Relationship Building', 'Confidence', 'Active Listening', 'Goal Orientation'],
+    },
+    summaries: [
+      'Motivated Sales Executive with [X] years of experience building client relationships, presenting solutions and supporting consistent revenue growth.',
+      'Personable sales professional skilled in client follow-up, needs discovery and closing deals through trust and clear communication.',
+      'Results-minded Sales Representative experienced in managing pipelines, preparing quotations and supporting repeat business.',
+    ],
+    objectives: ['Seeking a Sales Executive position where I can build strong customer relationships and contribute to team targets.'],
+    experienceExamples: [
+      { title: 'Sales Executive', bullets: ['Identified prospective clients and conducted product presentations and follow-ups.', 'Prepared quotations, negotiated terms and coordinated order delivery.', 'Maintained accurate customer and pipeline records in CRM / Excel.', 'Built long-term client relationships leading to repeat orders.'] },
+    ],
+    projectConfig: { title: 'Key Accounts & Campaigns', singular: 'Account / Campaign', nameLabel: 'Client / Territory', techLabel: 'Tools / Methods', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Verified Result', descriptionPlaceholder: 'Client need, your approach and the outcome.' },
+    recommendedSections: ['awards', 'references'],
+    recommendedTemplates: ['navy-amber-pill', 'non-technical-professional', 'charcoal-curve', 'executive'],
+    highlightFields: ['linkedin'],
+    tips: ['Only list sales figures or percentages you can verify.', 'Highlight customer retention and relationship skills.', 'Mention industries or territories you served.'],
+  },
+  {
+    name: 'Accountant / Finance Officer', slug: 'accountant-finance', icon: 'Building2', color: '#1e3a8a', group: 'Non-Technical',
+    description: 'Manage financial records, reconciliations, invoicing, payroll and compliance accurately.',
+    skills: {
+      technical: ['Microsoft Excel', 'QuickBooks', 'Tally', 'Bookkeeping', 'Accounts Payable / Receivable', 'Bank Reconciliation', 'Payroll Processing', 'Tax Preparation', 'Financial Reporting'],
+      professional: ['Budgeting', 'Audit Support', 'Invoicing & Billing', 'General Ledger', 'Expense Tracking'],
+      soft: ['Integrity', 'Attention to Detail', 'Analytical Thinking', 'Time Management', 'Confidentiality'],
+    },
+    summaries: [
+      'Detail-oriented Accountant with [X] years of experience managing bookkeeping, reconciliations, invoicing and monthly financial reports accurately.',
+      'Finance Officer skilled in QuickBooks, Tally and Excel, with strong attention to compliance, deadlines and clean audit trails.',
+      'Trustworthy accounting professional experienced in accounts payable/receivable, payroll support and budget tracking.',
+    ],
+    objectives: ['Seeking an Accountant or Finance Officer role to maintain accurate financial records and support timely reporting.'],
+    experienceExamples: [
+      { title: 'Accounts Officer', bullets: ['Processed invoices, vendor payments and daily bookkeeping entries.', 'Performed monthly bank and ledger reconciliations.', 'Prepared payroll sheets and expense summaries in Microsoft Excel.', 'Assisted with tax filings and annual audit documentation.'] },
+    ],
+    projectConfig: { title: 'Financial Initiatives', singular: 'Initiative', nameLabel: 'Process / Report', techLabel: 'Software Used', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Outcome', descriptionPlaceholder: 'Scope of work, tools used and accuracy/efficiency outcome.' },
+    recommendedSections: ['certifications', 'references'],
+    recommendedTemplates: ['classic-professional', 'non-technical-professional', 'ats-friendly', 'corporate'],
+    highlightFields: ['linkedin'],
+    tips: ['Name accounting software you have used (QuickBooks, Tally, Excel).', 'Include relevant finance degrees or certifications.', 'Keep the layout clean, structured and conservative.'],
+  },
+  {
+    name: 'Human Resources (HR) Officer', slug: 'hr-officer', icon: 'Users', color: '#7c3aed', group: 'Non-Technical',
+    description: 'Support hiring, onboarding, employee records, attendance and a positive workplace culture.',
+    skills: {
+      technical: ['HRIS Systems', 'Microsoft Excel', 'Microsoft Word', 'LinkedIn Recruiting', 'Attendance & Leave Tracking', 'Payroll Coordination', 'Applicant Screening'],
+      professional: ['Recruitment & Interviewing', 'Employee Onboarding', 'Policy Compliance', 'Employee Relations', 'Training Coordination'],
+      soft: ['Discretion', 'Empathy', 'Communication', 'Conflict Resolution', 'Fairness'],
+    },
+    summaries: [
+      'People-oriented HR Officer with [X] years of experience supporting recruitment, onboarding, employee records and workplace coordination.',
+      'Organised Human Resources professional skilled in candidate screening, interview scheduling and maintaining compliant personnel files.',
+      'Approachable HR coordinator dedicated to smooth onboarding experiences and clear communication between teams.',
+    ],
+    objectives: ['Seeking an HR Officer role where I can support recruitment, onboarding and employee engagement.'],
+    experienceExamples: [
+      { title: 'HR Officer', bullets: ['Screened applicants, scheduled interviews and coordinated with hiring managers.', 'Conducted onboarding orientations and maintained employee files.', 'Tracked attendance, leave balances and monthly payroll inputs.', 'Supported staff training sessions and internal communications.'] },
+    ],
+    projectConfig: { title: 'HR Programs & Initiatives', singular: 'Program', nameLabel: 'Program / Initiative', techLabel: 'Tools / Methods', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Outcome', descriptionPlaceholder: 'Objective, your role and impact on hiring or team experience.' },
+    recommendedSections: ['certifications', 'references'],
+    recommendedTemplates: ['sage-organic', 'non-technical-professional', 'modern-sidebar', 'ats-friendly'],
+    highlightFields: ['linkedin'],
+    tips: ['Highlight confidentiality, communication and policy awareness.', 'Mention hiring or onboarding processes you coordinated.', 'Keep formatting crisp and easy to scan.'],
+  },
+  {
+    name: 'Non-Technical / General', slug: 'non-technical-general', icon: 'Briefcase', color: '#475569', group: 'Non-Technical',
+    description: 'Flexible CV profile for students, freshers, supervisors, clerks and any non-technical profession.',
+    skills: {
+      technical: ['MS Word', 'MS Excel', 'PowerPoint', 'English Typing', 'Data Entry', 'Record Keeping', 'Internet & Email', 'Report Writing'],
+      professional: ['Team Coordination', 'Customer Service', 'Task Scheduling', 'Documentation', 'Supervision'],
+      soft: ['Communication', 'Time Management', 'Teamwork', 'Reliability', 'Adaptability'],
+    },
+    summaries: [
+      'Motivated and reliable professional with strong communication, organisational and computer literacy skills, eager to contribute to a supportive team.',
+      'Dedicated individual with hands-on experience in [your field], known for punctuality, teamwork and clear communication.',
+      'Hardworking and adaptable candidate seeking an opportunity to apply practical skills, learn quickly and deliver dependable results.',
+    ],
+    objectives: ['Seeking a position in a professional organisation where I can apply my skills, learn continuously and contribute reliably to team goals.'],
+    experienceExamples: [
+      { title: '[Your Role / Position]', bullets: ['Handled daily tasks accurately and met assigned deadlines.', 'Communicated clearly with team members, clients or students.', 'Maintained organised records and prepared basic reports using MS Office.', 'Supported team operations and stepped in wherever needed.'] },
+    ],
+    projectConfig: { title: 'Activities & Achievements', singular: 'Activity', nameLabel: 'Activity / Responsibility', techLabel: 'Skills Used', urlLabel: 'Reference Link', showGithub: false, showImage: false, metricLabel: 'Outcome', descriptionPlaceholder: 'What you did, your role and what you achieved.' },
+    recommendedSections: ['references', 'volunteer', 'hobbies'],
+    recommendedTemplates: ['non-technical-professional', 'espresso-gold-arch', 'charcoal-curve', 'ats-friendly'],
+    highlightFields: [],
+    tips: ['Customise your job title and summary for the specific role you are applying to.', 'Add languages you speak and any certificates or volunteer work.', 'Include reliable references if requested by the employer.'],
   },
 ];
 

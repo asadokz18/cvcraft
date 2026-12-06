@@ -3,11 +3,13 @@ import './cv.css';
 import { Ats, Academic, Classic, Compact, Elegant, Minimal, Modern } from './layouts/basic';
 import { Executive, Sidebar, TwoColumn } from './layouts/split';
 import { Creative, Developer, Timeline } from './layouts/bold';
+import { ArchHeader, CurvedSidebar, PillSidebar, SageOrganic } from './layouts/showcase';
 import { cssVars, resolveStyle, visibleSections } from './cvModel';
 
 const RENDERERS = {
   modern: Modern, classic: Classic, elegant: Elegant, minimal: Minimal, sidebar: Sidebar, twocolumn: TwoColumn, ats: Ats,
   creative: Creative, executive: Executive, timeline: Timeline, compact: Compact, academic: Academic, developer: Developer,
+  'pill-sidebar': PillSidebar, 'curved-sidebar': CurvedSidebar, 'sage-organic': SageOrganic, 'arch-header': ArchHeader,
 };
 
 /**

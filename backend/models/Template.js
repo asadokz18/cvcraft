@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 export const TEMPLATE_LAYOUTS = [
   'modern', 'classic', 'elegant', 'minimal', 'sidebar', 'twocolumn', 'ats',
   'creative', 'executive', 'timeline', 'compact', 'academic', 'developer',
+  'pill-sidebar', 'curved-sidebar', 'sage-organic', 'arch-header',
 ];
 
 const templateSchema = new mongoose.Schema(

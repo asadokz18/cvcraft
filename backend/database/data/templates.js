@@ -61,6 +61,22 @@ const templates = [
     { primaryColor: '#0f766e', headingColor: '#0f172a', textColor: '#1f2937', fontFamily: 'Source Sans 3', fontSize: 10,
       sectionOrder: ['summary', 'experience', 'education', 'skills', 'certifications', 'languages', 'awards', 'volunteer', 'references', 'hobbies'] },
     { isAtsFriendly: true, isFeatured: true, tags: ['recommended'] }),
+  t('Navy Amber Pill', 'navy-amber-pill', 'pill-sidebar', 'Creative', 'Deep navy sidebar with amber photo ring, skill bars and pill-shaped section headers.',
+    { primaryColor: '#f5b841', headingColor: '#0b1933', textColor: '#334155', sidebarColor: '#0b1933', fontFamily: 'Poppins', fontSize: 9.5,
+      sectionOrder: ['summary', 'education', 'experience', 'skills', 'certifications', 'languages', 'projects', 'awards', 'volunteer', 'references'] },
+    { columns: 2, isFeatured: true }),
+  t('Charcoal Curve', 'charcoal-curve', 'curved-sidebar', 'Modern', 'Dark charcoal sidebar with a curved photo cutout and clean vertical timeline entries.',
+    { primaryColor: '#262626', headingColor: '#1f2937', textColor: '#404040', sidebarColor: '#333333', fontFamily: 'Poppins', fontSize: 9.5,
+      sectionOrder: ['summary', 'education', 'experience', 'skills', 'languages', 'certifications', 'projects', 'awards', 'volunteer', 'references'] },
+    { columns: 2, isFeatured: true }),
+  t('Sage Organic', 'sage-organic', 'sage-organic', 'Creative', 'Soft pastel sage organic curves with clean timeline entries and an approachable layout.',
+    { primaryColor: '#3d6b58', headingColor: '#2d5344', textColor: '#374151', sidebarColor: '#cfe0d8', fontFamily: 'Poppins', fontSize: 9.5,
+      sectionOrder: ['summary', 'education', 'experience', 'skills', 'languages', 'certifications', 'projects', 'awards', 'volunteer', 'references'] },
+    { columns: 2, isFeatured: true }),
+  t('Espresso Gold Arch', 'espresso-gold-arch', 'arch-header', 'Executive', 'Warm espresso sidebar with an arched photo frame, gold geometric header and crisp chevron headings.',
+    { primaryColor: '#d4af6a', headingColor: '#291709', textColor: '#3b2b20', sidebarColor: '#4a2810', fontFamily: 'Montserrat', fontSize: 9.5,
+      sectionOrder: ['summary', 'education', 'languages', 'skills', 'experience', 'volunteer', 'certifications', 'projects', 'awards', 'references'] },
+    { columns: 2, isFeatured: true }),
 ];
 
 export default templates.map((tpl, i) => ({ ...tpl, order: i + 1 }));

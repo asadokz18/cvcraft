@@ -1,6 +1,5 @@
-import { Award, BookOpen, Briefcase, FolderKanban, GraduationCap, HeartHandshake, Languages, Smile, Sparkles, User, UserCheck, Users, Wrench, BadgeCheck } from 'lucide-react';
 import { Contact, NameBlock, Photo } from '../parts';
-import { Body } from './common';
+import { Body, SECTION_ICONS } from './common';
 
 /** Creative / Colorful Creative – bold header shapes, timeline entries. */
 export function Creative({ cv, s, keys }) {
@@ -23,17 +22,11 @@ export function Creative({ cv, s, keys }) {
   );
 }
 
-const SECTION_ICONS = {
-  summary: User, experience: Briefcase, education: GraduationCap, skills: Wrench, projects: FolderKanban, certifications: BadgeCheck,
-  languages: Languages, awards: Award, volunteer: HeartHandshake, internships: Sparkles, publications: BookOpen, references: UserCheck,
-  hobbies: Smile, memberships: Users,
-};
-
 /** Marketing Professional / Fresh Graduate – icon headings and career timeline. */
 export function Timeline({ cv, s, keys }) {
   const p = cv.personal;
   const icon = (k) => {
-    const Icon = SECTION_ICONS[k] || User;
+    const Icon = SECTION_ICONS[k] || SECTION_ICONS.summary;
     return s.showIcons ? <span className="cv-hicon"><Icon size={14} color="#ffffff" strokeWidth={2.4} /></span> : null;
   };
   return (

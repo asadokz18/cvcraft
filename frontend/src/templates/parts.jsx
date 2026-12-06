@@ -170,6 +170,14 @@ function Skills({ cv, s, opts }) {
     if (style === 'comma') {
       return <Block key={g} className="cv-group cv-p">{showLabels && <strong>{GROUP_LABELS[g]}: </strong>}{list.map((x) => x.name).join(', ')}</Block>;
     }
+    if (style === 'bullets') {
+      return (
+        <div key={g} className="cv-group">
+          {label && <Block keep>{label}</Block>}
+          <ul className="cv-ul">{list.map((x) => <Block as="li" key={x.id || x.name}>{x.name}{withLevels && x.level && opts.levelText !== false ? ` · ${x.level}` : ''}</Block>)}</ul>
+        </div>
+      );
+    }
     if ((style === 'bars' || style === 'dots') && withLevels) {
       return (
         <div key={g} className="cv-group">
@@ -290,6 +298,7 @@ export function SectionContent({ k, cv, s, opts = {} }) {
       ));
     case 'languages':
       if (opts.skillStyle === 'comma') return <Block className="cv-p">{cv.languages.filter((l) => l.name).map((l) => `${l.name}${l.level ? ` (${l.level})` : ''}`).join(', ')}</Block>;
+      if (opts.skillStyle === 'bullets') return <ul className="cv-ul">{cv.languages.filter((l) => l.name).map((l) => <Block as="li" key={l.id}>{l.name}{l.level ? ` (${l.level})` : ''}</Block>)}</ul>;
       return cv.languages.filter((l) => l.name).map((l) => (
         <Block key={l.id} className="cv-row" style={{ marginTop: 3 }}>
           <span style={{ fontWeight: 600 }}>{l.name}</span>

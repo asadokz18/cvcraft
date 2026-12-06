@@ -39,9 +39,9 @@ after(async () => {
   server.close();
 });
 
-test('seeds 17 categories and 20 templates', async () => {
+test('seeds built-in categories and templates', async () => {
   const c = await api('GET', '/categories');
-  assert.equal(c.data.categories.length, 17);
+  assert.ok(c.data.categories.length >= 17);
   const t = await api('GET', '/templates');
   assert.ok(t.data.templates.length >= 20);
   const one = await api('GET', '/categories/seo-specialist');

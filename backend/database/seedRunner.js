@@ -24,9 +24,11 @@ export const ensureAdmin = async () => {
 /** Seeds categories/templates only when collections are empty (safe on every cold start). */
 export const ensureSeedData = async () => {
   try {
-    if ((await Category.estimatedDocumentCount()) === 0) {
-      await Category.insertMany(categories);
-      console.log(`🌱 Seeded ${categories.length} categories`);
+    const existingCategorySlugs = new Set(await Category.distinct('slug'));
+    const missingCategories = categories.filter((c) => !existingCategorySlugs.has(c.slug));
+    if (missingCategories.length) {
+      await Category.insertMany(missingCategories);
+      console.log(`🌱 Seeded ${missingCategories.length} category(s)`);
     }
     const existingTemplateSlugs = new Set(await Template.distinct('slug'));
     const missingTemplates = templates.filter((tpl) => !existingTemplateSlugs.has(tpl.slug));
