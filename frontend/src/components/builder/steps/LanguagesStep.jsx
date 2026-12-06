@@ -5,7 +5,7 @@ import SortableList from '../../common/SortableList';
 import { useBuilder } from '../../../context/BuilderContext';
 import { LANGUAGE_LEVELS, emptyLanguage, uid } from '../../../utils/cvSchema';
 
-const COMMON = ['English', 'Urdu', 'Arabic', 'Hindi', 'Punjabi', 'Spanish', 'French', 'German', 'Mandarin', 'Portuguese', 'Turkish'];
+const COMMON = ['English', 'Urdu', 'Pashto', 'Arabic', 'Hindi', 'Punjabi', 'Spanish', 'French', 'German', 'Mandarin', 'Portuguese', 'Turkish'];
 
 export default function LanguagesStep() {
   const { cv, update } = useBuilder();

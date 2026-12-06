@@ -28,9 +28,11 @@ export const ensureSeedData = async () => {
       await Category.insertMany(categories);
       console.log(`🌱 Seeded ${categories.length} categories`);
     }
-    if ((await Template.estimatedDocumentCount()) === 0) {
-      await Template.insertMany(templates);
-      console.log(`🌱 Seeded ${templates.length} templates`);
+    const existingTemplateSlugs = new Set(await Template.distinct('slug'));
+    const missingTemplates = templates.filter((tpl) => !existingTemplateSlugs.has(tpl.slug));
+    if (missingTemplates.length) {
+      await Template.insertMany(missingTemplates);
+      console.log(`🌱 Seeded ${missingTemplates.length} template(s)`);
     }
     await Settings.getSingleton();
     await ensureAdmin();

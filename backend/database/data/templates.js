@@ -1,5 +1,5 @@
 /**
- * The 20 built-in CV templates. `layout` selects the renderer in frontend/src/templates;
+ * Built-in CV templates. `layout` selects the renderer in frontend/src/templates;
  * `defaults` are the starting design values the user can customise in the editor.
  */
 const t = (name, slug, layout, style, description, defaults, extra = {}) => ({
@@ -57,6 +57,10 @@ const templates = [
       sectionOrder: ['summary', 'education', 'internships', 'projects', 'skills', 'experience', 'certifications', 'languages', 'volunteer', 'hobbies'] }),
   t('Experienced Professional', 'experienced-professional', 'executive', 'Executive', 'Navy executive header with an experience-led structure for seasoned professionals.',
     { primaryColor: '#1d4ed8', headingColor: '#0f172a', textColor: '#1f2937', sidebarColor: '#172554', fontFamily: 'Source Sans 3', fontSize: 10 }, { isPremium: true }),
+  t('Non-Technical Professional', 'non-technical-professional', 'classic', 'Non-Technical', 'Clean, approachable layout focused on experience, education, core skills and references — ideal for non-technical roles.',
+    { primaryColor: '#0f766e', headingColor: '#0f172a', textColor: '#1f2937', fontFamily: 'Source Sans 3', fontSize: 10,
+      sectionOrder: ['summary', 'experience', 'education', 'skills', 'certifications', 'languages', 'awards', 'volunteer', 'references', 'hobbies'] },
+    { isAtsFriendly: true, isFeatured: true, tags: ['recommended'] }),
 ];
 
 export default templates.map((tpl, i) => ({ ...tpl, order: i + 1 }));
