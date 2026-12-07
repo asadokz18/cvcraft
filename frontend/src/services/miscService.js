@@ -10,3 +10,10 @@ export const uploadService = {
     return api.post(`/upload/image?type=${type}`, form);
   },
 };
+export const importService = {
+  pdf: (file) => {
+    const form = new FormData();
+    form.append('pdf', file);
+    return api.post('/import/pdf', form);
+  },
+};

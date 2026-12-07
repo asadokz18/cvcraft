@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { FileUp, Search, SlidersHorizontal } from 'lucide-react';
 import TemplateCard from '../components/templates/TemplateCard';
 import TemplatePreviewModal from '../components/templates/TemplatePreviewModal';
 import EmptyState from '../components/common/EmptyState';
@@ -72,6 +72,17 @@ export default function Templates() {
           <Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search templates…" className="field pl-10" aria-label="Search templates" />
         </div>
+      </div>
+
+      <div className="card mt-6 flex flex-col justify-between gap-3 border-cobalt-200/70 bg-cobalt-50/50 p-4 dark:border-cobalt-500/20 dark:bg-cobalt-500/5 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cobalt-500 text-white"><FileUp size={18} /></span>
+          <div>
+            <p className="text-sm font-bold">Already have a CV PDF?</p>
+            <p className="text-xs text-ink-500 dark:text-ink-300">Upload your existing CV to preview your own details in any template and switch designs.</p>
+          </div>
+        </div>
+        <Link to="/import" className="btn-primary shrink-0 px-4 py-2 text-xs">Upload CV PDF</Link>
       </div>
 
       <div className="card mt-6 flex flex-col gap-4 p-4 lg:flex-row lg:items-center">

@@ -13,6 +13,7 @@ import AuthLayout from './layouts/AuthLayout';
 const Home = lazy(() => import('./pages/Home'));
 const Categories = lazy(() => import('./pages/Categories'));
 const Templates = lazy(() => import('./pages/Templates'));
+const ImportCV = lazy(() => import('./pages/ImportCV'));
 const Builder = lazy(() => import('./pages/Builder'));
 const Preview = lazy(() => import('./pages/Preview'));
 const Legal = lazy(() => import('./pages/Legal'));
@@ -49,6 +50,7 @@ export default function App() {
                   <Route index element={<Home />} />
                   <Route path="categories" element={<Categories />} />
                   <Route path="templates" element={<Templates />} />
+                  <Route path="import" element={<ImportCV />} />
                   <Route path="privacy" element={<Legal kind="privacy" />} />
                   <Route path="terms" element={<Legal kind="terms" />} />
                   <Route path="*" element={<NotFound />} />
