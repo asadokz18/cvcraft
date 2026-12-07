@@ -147,6 +147,7 @@ export default function ImportCV() {
                 <span className="rounded-md bg-white px-2 py-0.5 dark:bg-ink-900">{imported.experience.length} Experience</span>
                 <span className="rounded-md bg-white px-2 py-0.5 dark:bg-ink-900">{imported.education.length} Education</span>
                 <span className="rounded-md bg-white px-2 py-0.5 dark:bg-ink-900">{countSkills(imported)} Skills</span>
+                <span className="rounded-md bg-white px-2 py-0.5 dark:bg-ink-900">{imported.certifications.length} Certifications</span>
                 <span className="rounded-md bg-white px-2 py-0.5 dark:bg-ink-900">{imported.languages.length} Languages</span>
               </div>
             </div>

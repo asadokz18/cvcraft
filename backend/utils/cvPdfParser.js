@@ -3,10 +3,10 @@ import { extractLinks, extractTextItems } from 'unpdf';
 const SECTION_PATTERNS = [
   ['summary', /^(?:professional\s+summary|career\s+summary|executive\s+summary|summary|about\s*me|profile|career\s+objective|objective|personal\s+profile|bio)$/i],
   ['experience', /^(?:work\s+experience|professional\s+experience|employment\s+history|employment|experience|career\s+history|relevant\s+experience)$/i],
-  ['education', /^(?:education\s+background|academic\s+background|education|qualifications|academic\s+qualifications)$/i],
-  ['skills', /^(?:technical\s+skills|core\s+competencies|computer\s+skills|professional\s+skills|soft\s+skills|key\s+skills|skills|my\s+skills|areas\s+of\s+expertise)$/i],
-  ['projects', /^(?:projects|live\s+projects|key\s+projects|portfolio|academic\s+projects|personal\s+projects)$/i],
-  ['certifications', /^(?:certifications|certificates|licenses\s*(?:&|and)\s*certifications|courses)$/i],
+  ['education', /^(?:education\s+background|academic\s+background|educational\s+background|education|qualifications|academic\s+qualifications|academics)$/i],
+  ['skills', /^(?:technical\s+skills|core\s+competencies|computer\s+skills|professional\s+skills|soft\s+skills|key\s+skills|skills|my\s+skills|areas\s+of\s+expertise|skills\s*(?:&|and)\s*competencies)$/i],
+  ['projects', /^(?:projects|live\s+projects|key\s+projects|major\s+projects|selected\s+projects|notable\s+projects|portfolio|academic\s+projects|personal\s+projects|project\s+experience|projects?\s*(?:&|and)\s*experience)$/i],
+  ['certifications', /^(?:(?:professional\s+)?(?:certifications?|certificates?)|licenses?\s*(?:&|and|\/)\s*certifications?|certifications?\s*(?:&|and|\/)\s*(?:courses?|training|licenses?|licences?|awards?|diplomas?|badges?)|courses?\s*(?:&|and|\/)\s*(?:certifications?|certificates?)|training\s*(?:&|and|\/)\s*(?:certifications?|certificates?)|courses|training)$/i],
   ['languages', /^(?:languages|language|languages\s+spoken)$/i],
   ['awards', /^(?:awards|awards\s*(?:&|and)\s*achievements|honors|honours|achievements)$/i],
   ['volunteer', /^(?:volunteer\s+experience|volunteering|volunteer\s+work|community\s+service)$/i],
@@ -35,9 +35,13 @@ const YEAR_RANGE_RX = /\b(19\d{2}|20\d{2})\s*[-–—to]+\s*(19\d{2}|20\d{2}|pre
 const SINGLE_YEAR_RX = /\b(19\d{2}|20\d{2})\b/;
 const BULLET_PREFIX_RX = /^[\s•●▪◦‣∙*\-–—]+/;
 
-/** Collapses spaced-out headings like "C O N T A C T" or "T E C H N I C A L  S K I L L S". */
+/** Collapses spaced-out headings like "C O N T A C T" and strips icon glyphs/punctuation. */
 const normalizeHeadingText = (s) => {
-  const trimmed = String(s || '').replace(/[:|]+$/, '').trim();
+  const trimmed = String(s || '')
+    .replace(/^[^\p{L}\p{N}]+/u, '')
+    .replace(/^(?:\d+[.)]\s*)/, '')
+    .replace(/[:|\-–—\s]+$/, '')
+    .trim();
   if (/^(?:[A-Z]\s+){2,}[A-Z](?:\s{2,}[A-Z](?:\s+[A-Z])*)*$/.test(trimmed)) {
     return trimmed.replace(/\s{2,}/g, '@@').replace(/\s+/g, '').replace(/@@/g, ' ');
   }
@@ -49,6 +53,9 @@ const matchHeading = (lineText) => {
   if (!cleaned || cleaned.length > 48) return null;
   for (const [key, rx] of SECTION_PATTERNS) {
     if (rx.test(cleaned)) return { key, raw: cleaned };
+  }
+  if (cleaned.split(/\s+/).length <= 5 && /\bcertificat/i.test(cleaned)) {
+    return { key: 'certifications', raw: cleaned };
   }
   return null;
 };
@@ -183,17 +190,44 @@ const parseLanguageLine = (raw) => {
   return { name, level };
 };
 
+const splitCommaRespectingParens = (text) => {
+  const out = [];
+  let cur = '';
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')' && depth > 0) depth -= 1;
+    if (depth === 0 && (ch === ',' || ch === '|' || ch === '•')) {
+      if (cur.trim()) out.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+};
+
 const parseSkillsLines = (lines, headingRaw) => {
+  // Merge lines that wrap mid-phrase (e.g. ending with '&', ',', '(' or unclosed parenthesis)
+  const merged = [];
+  for (const raw of lines) {
+    const cleaned = cleanBullet(raw);
+    if (!cleaned) continue;
+    const prev = merged[merged.length - 1];
+    const openParens = prev ? (prev.match(/\(/g)?.length || 0) - (prev.match(/\)/g)?.length || 0) : 0;
+    if (prev && !BULLET_PREFIX_RX.test(raw) && (/[&,/\-–—]$/.test(prev) || openParens > 0 || prev.endsWith(':'))) {
+      merged[merged.length - 1] = `${prev} ${cleaned}`.replace(/\s+/g, ' ');
+    } else {
+      merged.push(cleaned);
+    }
+  }
   const items = [];
   const seen = new Set();
-  for (const line of lines) {
-    const cleaned = cleanBullet(line);
-    if (!cleaned) continue;
-    const parts = cleaned.includes(',') || cleaned.includes('|') || cleaned.includes('•')
-      ? cleaned.split(/[,|•]+/).map((p) => p.trim())
-      : [cleaned];
+  for (const line of merged) {
+    const parts = splitCommaRespectingParens(line);
     for (const p of parts) {
-      if (!p || p.length > 60) continue;
+      if (!p || p.length > 80) continue;
       const key = p.toLowerCase();
       if (!seen.has(key)) {
         seen.add(key);
@@ -210,8 +244,9 @@ const parseSkillsLines = (lines, headingRaw) => {
 const parseEducationLines = (lines) => {
   const entries = [];
   let current = null;
-  const degreeRx = /\b(bachelor|master|phd|doctorate|bs|ba|bsc|ms|ma|msc|mba|b\.sc|m\.sc|intermediate|matric|matriculation|high school|diploma|associate|f\.sc|fsc|o-level|a-level)\b/i;
+  const degreeRx = /\b(bachelor|master|phd|doctorate|bs|ba|bsc|ms|ma|msc|mba|b\.?\s*sc|m\.?\s*sc|intermediate|matric|matriculation|high\s+school|diploma|associate|f\.?\s*sc|o-?level|a-?level)(?=\b|\s|$)/i;
   const schoolRx = /\b(university|college|school|institute|academy|polytechnic)\b/i;
+  const gradeRx = /(?:cgpa\s*[:\-]?\s*[\d.]+(?:\s*\|\s*grade\s*[:\-]?\s*[a-z0-9+-]+)?|\d+(?:\.\d+)?\s*\/\s*\d+\s*marks?(?:\s*\|\s*grade\s*[:\-]?\s*[a-z0-9+-]+)?|(?:gpa|grade|percentage|score)\s*[:\-]?\s*[^·|\n]+)/i;
 
   const pushCurrent = () => {
     if (current && (current.degree || current.institution)) entries.push(current);
@@ -223,7 +258,8 @@ const parseEducationLines = (lines) => {
     if (!line) continue;
     const yrRange = line.match(YEAR_RANGE_RX);
     const singleYr = line.match(SINGLE_YEAR_RX);
-    const startsNew = degreeRx.test(line) || (schoolRx.test(line) && (!current || current.institution));
+    const isGradeOnly = gradeRx.test(line) && !degreeRx.test(line) && !schoolRx.test(line) && line.length <= 65;
+    const startsNew = !isGradeOnly && (degreeRx.test(line) || (schoolRx.test(line) && (!current || current.institution)));
 
     if (startsNew && current && (current.degree || current.institution)) {
       pushCurrent();
@@ -234,25 +270,83 @@ const parseEducationLines = (lines) => {
     if (yrRange) {
       current.startYear ||= yrRange[1];
       current.endYear ||= yrRange[2];
-    } else if (singleYr && !current.endYear) {
+    } else if (singleYr && !current.endYear && !/\d+\s*\/\s*\d+/.test(line)) {
       current.endYear = singleYr[1];
     }
 
-    const gradeMatch = line.match(/\b(?:cgpa|gpa|grade|marks|score)\s*[:\-]?\s*[^·|]+/i);
+    const gradeMatch = line.match(gradeRx);
     if (gradeMatch && !current.grade) current.grade = gradeMatch[0].trim();
 
+    if (isGradeOnly) continue;
+
     if (degreeRx.test(line) && !current.degree) {
-      current.degree = line.replace(/\([^)]*\)/g, '').replace(/[·|].*$/, '').trim();
+      current.degree = line.replace(YEAR_RANGE_RX, '').replace(/\([^)]*\)/g, '').replace(/[·|].*$/, '').trim();
+      if (schoolRx.test(line) && !current.institution && /\s[-–—]\s/.test(line)) {
+        const [, ...rest] = line.split(/\s[-–—]\s/);
+        current.institution = rest.join(' - ').replace(YEAR_RANGE_RX, '').replace(/\s+\b(?:19\d{2}|20\d{2})\b\s*$/, '').replace(/[,|\-–—\s]+$/, '').trim();
+        current.degree = line.split(/\s[-–—]\s/)[0].trim();
+      }
     } else if (schoolRx.test(line) && !current.institution) {
-      current.institution = line.split(/[·|]/)[0].replace(YEAR_RANGE_RX, '').replace(/[,|\-–—\s]+$/, '').trim();
+      current.institution = line.split(/[·|]/)[0].replace(YEAR_RANGE_RX, '').replace(/\s+\b(?:19\d{2}|20\d{2})\b\s*$/, '').replace(/[,|\-–—\s]+$/, '').trim();
     } else if (!current.degree && !current.institution) {
       current.degree = line;
     } else {
-      const stripped = line.replace(YEAR_RANGE_RX, '').trim();
-      if (stripped && stripped !== current.grade) {
+      const stripped = line.replace(YEAR_RANGE_RX, '').replace(gradeRx, '').replace(/^[·|\s]+|[·|\s]+$/g, '').trim();
+      if (stripped && !/^(?:marks|grade|cgpa|gpa)$/i.test(stripped)) {
         current.description = [current.description, stripped].filter(Boolean).join('\n');
       }
     }
+  }
+  pushCurrent();
+  return entries;
+};
+
+const parseCertificationLines = (lines) => {
+  const entries = [];
+  let current = null;
+  let expectIssuer = false;
+  const issuerCueRx = /\b(university|institute|center|centre|academy|program|saylani|navttc|coursera|udemy|google|microsoft|meta|aws|cisco|ibm|oracle|typing\.com|issued\s+by|verified|department|dept|ministry|council|board)\b/i;
+  const continuationRx = /^(?:university|college|institute|center|centre|school|grade|cgpa|gpa|marks|batch|dept|department|program|level|\()/i;
+  const monthDateRx = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}\b|\b(19\d{2}|20\d{2})\b/i;
+
+  const pushCurrent = () => {
+    if (current && current.name) entries.push(current);
+    current = null;
+    expectIssuer = false;
+  };
+
+  for (const raw of lines) {
+    const isBullet = BULLET_PREFIX_RX.test(raw);
+    const line = cleanBullet(raw);
+    if (!line) continue;
+    const hadTrailingDash = /[—–\-|]\s*$/.test(line);
+    const hasInnerSep = /\s[—|]\s/.test(line);
+    const urlMatch = line.match(URL_RX)?.[0] || '';
+    const dateMatch = line.match(YEAR_RANGE_RX) || line.match(monthDateRx);
+    const cleanLine = line.replace(URL_RX, '').replace(/^[·|\-–—\s]+|[·|\-–—\s]+$/g, '').trim();
+    const startsNewCert = isBullet || hadTrailingDash || hasInnerSep;
+
+    if (current && !startsNewCert && (urlMatch || expectIssuer || (!current.issuer && (issuerCueRx.test(cleanLine) || (dateMatch && cleanLine.length < 40))) || (current.issuer && (continuationRx.test(cleanLine) || /^[a-z]/.test(cleanLine))))) {
+      if (urlMatch && !current.url) current.url = urlMatch;
+      if (dateMatch && !current.issueDate) current.issueDate = dateMatch[0];
+      const issuerPart = cleanLine.replace(YEAR_RANGE_RX, '').trim();
+      if (issuerPart && issuerPart !== dateMatch?.[0]) {
+        current.issuer = current.issuer ? `${current.issuer} ${issuerPart}`.replace(/\s+/g, ' ') : issuerPart;
+      }
+      expectIssuer = hadTrailingDash;
+      continue;
+    }
+
+    pushCurrent();
+    const parts = cleanLine.split(/\s*[—|]\s*/);
+    current = {
+      name: parts[0] || cleanLine || line,
+      issuer: parts.slice(1).join(' · ').trim(),
+      issueDate: dateMatch?.[0] || '',
+      expiryDate: '',
+      url: urlMatch,
+    };
+    expectIssuer = hadTrailingDash && !current.issuer;
   }
   pushCurrent();
   return entries;
@@ -410,7 +504,7 @@ const ruleBasedParseCV = ({ columnsPerPage, allLines, links }, categories = []) 
         cv.languages.push(...sec.lines.map(parseLanguageLine).filter(Boolean));
         break;
       case 'certifications':
-        cv.certifications.push(...sec.lines.map(cleanBullet).filter(Boolean).map((name) => ({ name, issuer: '', issueDate: '', expiryDate: '', url: '' })));
+        cv.certifications.push(...parseCertificationLines(sec.lines));
         break;
       case 'projects':
         cv.projects.push({ name: cleanBullet(sec.lines[0]), description: sec.lines.slice(1).map(cleanBullet).join('\n'), technologies: '', url: '', github: '', image: '', metric: '' });
