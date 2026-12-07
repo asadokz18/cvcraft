@@ -10,6 +10,7 @@ const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/categories', label: 'Professions' },
   { to: '/templates', label: 'Templates' },
+  { to: '/import', label: 'Upload CV' },
   { to: '/#how-it-works', label: 'How it works' },
   { to: '/#faq', label: 'FAQ' },
 ];

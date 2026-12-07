@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, LayoutTemplate, ScanLine } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileUp, LayoutTemplate, ScanLine } from 'lucide-react';
 import ScaledCV from '../templates/ScaledCV';
 import { useCatalog } from '../../context/CatalogContext';
 import { buildSampleCV } from '../../utils/sampleCV';
@@ -24,9 +24,10 @@ export default function Hero() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-500 dark:text-ink-300">
             Create a stunning, professional, and ATS-friendly CV in minutes. Choose your profession, customize your design, and download your resume without any design experience.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link to="/categories" className="btn-primary px-6 py-3.5 text-base">Create Your CV <ArrowRight size={18} /></Link>
-            <Link to="/templates" className="btn-outline px-6 py-3.5 text-base"><LayoutTemplate size={18} />Explore Templates</Link>
+            <Link to="/import" className="btn-outline px-6 py-3.5 text-base"><FileUp size={18} />Upload CV PDF</Link>
+            <Link to="/templates" className="btn-ghost px-5 py-3.5 text-base"><LayoutTemplate size={18} />Explore Templates</Link>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink-500 dark:text-ink-300">
             {['No sign-up needed to start', 'ATS-friendly export', 'Pixel-perfect A4 PDF'].map((t) => <li key={t} className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-mint" />{t}</li>)}

@@ -61,6 +61,7 @@ export default function Builder() {
 
   const qCat = params.get('category');
   const qTpl = params.get('template');
+  const qImported = params.get('imported') === '1';
 
   // ── Load: saved CV, new CV from ?category&template, or guest draft ──────────
   useEffect(() => {
@@ -99,7 +100,11 @@ export default function Builder() {
         if (!isAuthenticated) draftStore.save(data);
         return;
       }
-      if (draft) { loadInto(draft, isAuthenticated ? 'unsaved' : 'local'); return; }
+      if (draft) {
+        loadInto(draft, isAuthenticated ? 'unsaved' : 'local');
+        if (qImported && isAuthenticated) revision.current = 1;
+        return;
+      }
       navigate('/categories', { replace: true });
     })();
     return () => { cancelled = true; };
@@ -107,8 +112,8 @@ export default function Builder() {
   }, [id, qCat, qTpl, authLoading, catalogLoading, templates.length]);
 
   useEffect(() => {
-    if (!id && qCat && cv) navigate('/builder', { replace: true });
-  }, [id, qCat, cv, navigate]);
+    if (!id && (qCat || qImported) && cv) navigate('/builder', { replace: true });
+  }, [id, qCat, qImported, cv, navigate]);
 
   // ── Persistence ─────────────────────────────────────────────────────────────
   const persist = useCallback(async ({ manual = false } = {}) => {
